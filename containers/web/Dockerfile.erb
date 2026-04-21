@@ -5,7 +5,7 @@
 
 FROM docker.io/library/haproxy:2.3
 
-RUN apt-get update && apt-get install -y certbot curl
+RUN apt-get update && apt-get install -y certbot curl socat
 
 # This is only here to make sure we update the cloudflare IPs every
 # once in a while; see crontab
