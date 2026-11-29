@@ -2,6 +2,8 @@
 
 # Note that lojban.com and lojban.net have TLS terminated at
 # cloudflare, and redirect to lojban.org via cloudflare Rules.
+#
+# vrici: John Cowan still uses it
 podman exec -u root -it web certbot certonly --expand --standalone \
     -d lojban.org \
     -d mw.lojban.org -d mw-live.lojban.org -d mw-test.lojban.org \
@@ -11,6 +13,7 @@ podman exec -u root -it web certbot certonly --expand --standalone \
     -d alis.lojban.org -d alice.lojban.org \
     -d mail.lojban.org -d mailman.lojban.org \
     -d lensisku.lojban.org -d lensisku-dev.lojban.org \
+    -d vrici.lojban.org \
     --non-interactive --agree-tos --email webmaster@lojban.org --http-01-port=8888
 podman exec -u root -it web chown -R $(id -u):$(id -g) /etc/letsencrypt/
 
