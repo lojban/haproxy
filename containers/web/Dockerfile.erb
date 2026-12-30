@@ -3,17 +3,21 @@
 <%= "# YOU ARE IN THE WRONG PLACE use the ERB file" %>
 <%= "# YOU ARE IN THE WRONG PLACE" %>
 
-FROM docker.io/library/haproxy:2.3
+FROM docker.io/library/haproxy:3.4
+
+USER root
 
 RUN apt-get update && apt-get install -y certbot curl socat
-
-# This is only here to make sure we update the cloudflare IPs every
-# once in a while; see crontab
-COPY misc/curweek /tmp/curweek
 
 # Get the cloudflare IPs so we can get the original user's IP
 RUN curl -s https://www.cloudflare.com/ips-v4 >/usr/local/etc/haproxy/cloudflare_ips.lst
 RUN echo >>/usr/local/etc/haproxy/cloudflare_ips.lst
 RUN curl -s https://www.cloudflare.com/ips-v6 >>/usr/local/etc/haproxy/cloudflare_ips.lst
+
+USER haproxy
+
+# This is only here to make sure we update the cloudflare IPs every
+# once in a while; see crontab
+COPY misc/curweek /tmp/curweek
 
 COPY misc/haproxy.cfg /usr/local/etc/haproxy/haproxy.cfg

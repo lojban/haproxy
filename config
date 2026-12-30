@@ -16,5 +16,5 @@ bundle=haproxy
 # run unconfined, this means any podman container can run low ports.
 #
 # The puppet code supporting it is in base/manifests/init.pp
-pod_args='  '
+pod_args=' --userns=keep-id:uid=99,gid=99 '
 use_host_networking='yes'
