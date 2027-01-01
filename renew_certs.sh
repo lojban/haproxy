@@ -16,7 +16,7 @@ shopt -s failglob
 export PATH=$HOME/.local/bin:$HOME/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:$PATH
 
 podman exec -u root -it web certbot renew --http-01-port 8888
-podman exec -u root -it web chown -R $(id -u):$(id -g) /etc/letsencrypt/
+podman exec -u root -it web chown -R 99:99 /etc/letsencrypt/
 
 cat /home/sphaproxy/haproxy/containers/web/data/letsencrypt/live/lojban.org/fullchain.pem \
     /home/sphaproxy/haproxy/containers/web/data/letsencrypt/live/lojban.org/privkey.pem > \
